@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>سباق العقول الآلية — تحدي المعرفة</title>
+  <style>
+    :root {
+      --bg: #070c18;
+      --card: #0e172a;
+      --card-2: #131f38;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --blue-soft: #93c5fd;
+      --red: #ef4444;
+      --red-soft: #fda4af;
+      --green: #22c55e;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 12px;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #101d3a 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .brand span.tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--amber);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #05130a;
+      padding: 12px 24px;
+      font-size: 1.05rem;
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #ffffff;
+      padding: 10px 20px;
+      font-size: 0.98rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      color: #38bdf8;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .team-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .team-box.blue { border-color: rgba(59, 130, 246, 0.5); }
+    .team-box.red  { border-color: rgba(239, 68, 68, 0.5); }
+
+    .team-box label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .team-box input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #080e1c;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .sub-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .sub-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      background: #1e293b;
+      color: var(--text);
+    }
+
+    .checks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .check-item, .radio-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0b1222;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .rules-note {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      margin: 6px 0 14px;
+    }
+
+    .err-msg {
+      color: var(--rose);
+      font-weight: 700;
+      min-height: 22px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    .scoreboard {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .team-score {
+      font-weight: 800;
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .team-score.blue { color: var(--blue-soft); text-align: right; }
+    .team-score.red  { color: var(--red-soft); text-align: left; }
+
+    .center-clock {
+      text-align: center;
+    }
+
+    .round-pill {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .timer-box {
+      background: var(--card-2);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 5px 12px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #34d399;
+      white-space: nowrap;
+    }
+
+    .rounds-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .round-badge {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .round-badge.win-blue {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(59, 130, 246, 0.5);
+      color: var(--blue-soft);
+    }
+
+    .round-badge.win-red {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: var(--red-soft);
+    }
+
+    .track-wrap {
+      background: #080e1c;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    svg#raceTrack {
+      width: 100%;
+      height: 150px;
+      display: block;
+    }
+
+    .q-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .turn-badge {
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .turn-badge.blue {
+      background: rgba(59, 130, 246, 0.2);
+      color: var(--blue-soft);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+    }
+
+    .turn-badge.red {
+      background: rgba(239, 68, 68, 0.2);
+      color: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .q-info {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .q-text {
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.6;
+      margin: 6px 0 14px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid #263552;
+      padding: 13px 14px;
+      font-size: 1rem;
+      line-height: 1.45;
+      min-height: 54px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: #1b2d4f;
+      border-color: #38bdf8;
+    }
+
+    .opt-btn.correct {
+      background: #14532d !important;
+      border-color: #22c55e !important;
+      color: #dcfce7 !important;
+    }
+
+    .opt-btn.wrong {
+      background: #7f1d1d !important;
+      border-color: #ef4444 !important;
+      color: #fecaca !important;
+    }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .feedback-box.show { display: block; }
+    .feedback-box.ok   { background: #052e16; border-color: #16a34a; color: #bbf7d0; }
+    .feedback-box.bad  { background: #450a0a; border-color: #dc2626; color: #fecaca; }
+    .feedback-box.warn { background: #451a03; border-color: #d97706; color: #fde68a; }
+
+    .footer-action {
+      margin-top: 12px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .summary-box {
+      text-align: center;
+      padding: 16px 8px;
+    }
+
+    .champ-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 10px 0 18px;
+    }
+
+    .stats-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: right;
+      margin-bottom: 18px;
+      line-height: 1.9;
+      font-weight: 700;
+    }
+
+    @media (max-width: 680px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .scoreboard {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .team-score.blue, .team-score.red {
+        text-align: center;
+      }
+      .q-text {
+        font-size: 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <div class="brand">
+        <span>🤖 سباق العقول الآلية</span>
+        <span class="tag">نسخة الويب • جوال وآيباد</span>
+      </div>
+      <div class="top-actions">
+        <button id="muteBtn" class="btn-ghost" type="button">🔊 الصوت: مفعّل</button>
+        <button id="setupBtn" class="btn-ghost" type="button">⚙️ الإعدادات</button>
+      </div>
+    </header>
+
+    <main id="screenRoot"></main>
+  </div>
+
+  <script>
+    const STEPS_TO_WIN_ROUND = 10;
+    const ROUNDS_TO_WIN_MATCH = 2;
+    const TURN_SECONDS = 25;
+
+    const DIFFICULTY_INFO = {
+      easy:   { label: "🟢 سهل",   points: 1, color: "#34d399" },
+      medium: { label: "🟡 متوسط", points: 2, color: "#fbbf24" },
+      hard:   { label: "🔴 صعب",   points: 3, color: "#fb7185" }
+    };
+
+    const QUESTIONS_DB = [
+      { cat: "تقنية وبرمجة", diff: "easy", q: "ما هو الجزء الذي يُعد بمثابة 'عقل الروبوت' المسؤول عن معالجة البيانات واتخاذ القرارات؟", opts: ["المعالج الدقيق (Microcontroller)", "المحرك الكهربائي", "المستشعر الضوئي", "البطارية"], ans: 0, fact: "المعالج الدقيق يقرأ إشارات المستشعرات وينفذ الأوامر البرمجية لتوجيه المحركات." },
+      { cat: "تقنية وبرمجة", diff: "easy", q: "ما هو نظام العد الذي تعتمد عليه الحواسيب والروبوتات في معالجة جميع البيانات؟", opts: ["النظام الثنائي (0 و 1)", "النظام العشري", "النظام السداسي عشر", "النظام الثماني"], ans: 0, fact: "يمثل الرقم 1 وجود إشارة كهربائية والرقم 0 عدم وجودها." },
+      { cat: "تقنية وبرمجة", diff: "easy", q: "ماذا تعني اختصاراً كلمة CPU في الحاسوب؟", opts: ["وحدة المعالجة المركزية", "وحدة الذاكرة الدائمة", "بطاقة الرسوميات", "مزود الطاقة"], ans: 0, fact: "وحدة المعالجة المركزية (CPU) تنفذ التعليمات الحسابية والمنطقية للبرامج." },
+      { cat: "تقنية وبرمجة", diff: "easy", q: "في البرمجة، أي أداة تُستخدم لتكرار تنفيذ مجموعة من الأوامر لعدة مرات؟", opts: ["الحلقة التكرارية (Loop)", "المتغير النصي", "التعليق البرمجي", "الثابت الرياضي"], ans: 0, fact: "الحلقات التكرارية مثل for و while توفر كتابة الكود المتكرر." },
+      { cat: "تقنية وبرمجة", diff: "medium", q: "أي مستشعر يستخدمه الروبوت لقياس المسافة وتجنب الاصطدام بالعوائق باستخدام الموجات فوق الصوتية؟", opts: ["مستشعر Ultrasonic", "مستشعر الحرارة", "مستشعر الرطوبة", "مستشعر الوزن"], ans: 0, fact: "يرسل مستشعر Ultrasonic موجات صوتية عالية التردد ويحسب زمن ارتدادها." },
+      { cat: "تقنية وبرمجة", diff: "medium", q: "ما اسم المحرك الذي يتيح للذراع الروبوتية الدوران بزاوية محددة ودقيقة جداً؟", opts: ["محرك السيرفو (Servo Motor)", "محرك الديزل", "المولد التوربيني", "المكثف الكهربائي"], ans: 0, fact: "محركات السيرفو مزودة بدائرة تحكم تحدد زاوية الدوران بدقة عالية." },
+      { cat: "تقنية وبرمجة", diff: "medium", q: "ما وظيفة بروتوكول DNS في شبكة الإنترنت؟", opts: ["ترجمة أسماء المواقع إلى عناوين IP رقمية", "تشفير كلمات المرور", "ضغط الصور تلقائياً", "تبريد الخوادم"], ans: 0, fact: "يحوّل DNS اسم النطاق مثل example.com إلى عنوان IP يفهمه جهاز التوجيه." },
+      { cat: "تقنية وبرمجة", diff: "hard", q: "ما اسم الخوارزمية الشهيرة التي تُستخدم في الروبوتات وأنظمة الملاحة لإيجاد أقصر مسار بين نقطتين؟", opts: ["خوارزمية ديكسترا (Dijkstra)", "خوارزمية الترتيب الفقاعي", "خوارزمية التشفير AES", "خوارزمية ضغط Huffman"], ans: 0, fact: "تُعد خوارزمية Dijkstra وامتدادها A* أساس تخطيط المسارات في الروبوتات." },
+      { cat: "تقنية وبرمجة", diff: "hard", q: "في أنظمة الروبوتات والذكاء الاصطناعي، ماذا تعني تقنية SLAM؟", opts: ["التمركز وبناء الخرائط في الوقت الفعلي", "ضغط الصوت عالي الدقة", "شحن البطاريات لاسلكياً", "ترجمة النصوص البرمجية"], ans: 0, fact: "تُمكّن SLAM الروبوت من رسم خريطة محيطه وتحديد موقعه داخلها أثناء الحركة." },
+      { cat: "تقنية وبرمجة", diff: "hard", q: "ما وظيفة تقنية PWM (تعديل عرض النبضة) في التحكم بالأنظمة الإلكترونية؟", opts: ["التحكم بمتوسط القدرة المرسلة مثل سرعة المحرك أو سطوع LED", "تشفير الأقراص الصلبة", "زيادة سعة الذاكرة العشوائية", "ترجمة ملفات HTML"], ans: 0, fact: "تغيّر PWM نسبة زمن التشغيل إلى زمن الدورة للتحكم الدقيق في السرعة أو السطوع." },
+
+      { cat: "علوم وفضاء", diff: "easy", q: "ما هو الكوكب الأقرب إلى الشمس في مجموعتنا الشمسية؟", opts: ["عطارد", "الزهرة", "المريخ", "الأرض"], ans: 0, fact: "يدور عطارد حول الشمس في 88 يوماً أرضياً فقط." },
+      { cat: "علوم وفضاء", diff: "easy", q: "ما هو الغاز الذي تمتصه النباتات للقيام بعملية البناء الضوئي؟", opts: ["ثاني أكسيد الكربون", "الأكسجين", "النيتروجين", "الهيليوم"], ans: 0, fact: "تستخدم النباتات ضوء الشمس وثاني أكسيد الكربون والماء لإنتاج الغذاء والأكسجين." },
+      { cat: "علوم وفضاء", diff: "easy", q: "كم عدد كواكب المجموعة الشمسية المعتمدة؟", opts: ["8 كواكب", "9 كواكب", "7 كواكب", "10 كواكب"], ans: 0, fact: "تضم المجموعة الشمسية 8 كواكب من عطارد حتى نبتون." },
+      { cat: "علوم وفضاء", diff: "easy", q: "أي كوكب يُلقب بـ 'الكوكب الأحمر'؟", opts: ["المريخ", "عطارد", "زحل", "نبتون"], ans: 0, fact: "يبدو سطح المريخ مائلاً إلى الحمرة بسبب وفرة أكسيد الحديد على تربته." },
+      { cat: "علوم وفضاء", diff: "medium", q: "ما هي وحدة قياس القوة في النظام الدولي للوحدات؟", opts: ["النيوتن", "الجول", "الواط", "الباسكال"], ans: 0, fact: "سُميت وحدة النيوتن تكريماً للعالم إسحاق نيوتن." },
+      { cat: "علوم وفضاء", diff: "medium", q: "ما العضية المسؤولة عن إنتاج الطاقة (ATP) داخل الخلية الحية؟", opts: ["الميتوكوندريا", "النواة", "الريبوسوم", "جهاز جولجي"], ans: 0, fact: "تُلقب الميتوكوندريا بـ 'محطة توليد الطاقة' في الخلية." },
+      { cat: "علوم وفضاء", diff: "medium", q: "ما هو الكوكب الأكثر سخونة في مجموعتنا الشمسية بسبب تأثير الدفيئة الكثيف؟", opts: ["الزهرة", "عطارد", "المريخ", "المشتري"], ans: 0, fact: "يحبس الغلاف الجوي الكثيف للزهرة الحرارة ليجعل حرارته السطحية الأعلى بين الكواكب." },
+      { cat: "علوم وفضاء", diff: "hard", q: "عند تبريد الماء النقي، عند أي درجة مئوية يصل إلى أعلى كثافة له؟", opts: ["4 درجات مئوية", "0 درجة مئوية", "10 درجات مئوية", "-4 درجات مئوية"], ans: 0, fact: "تُعرف هذه الظاهرة بشذوذ الماء، وهي السبب في طفو الجليد فوق البحيرات." },
+      { cat: "علوم وفضاء", diff: "hard", q: "ما هو التفاعل الأساسي الذي يمد الشمس ومعظم النجوم بالطاقة في أنويتها؟", opts: ["الاندماج النووي للهيدروجين لتكوين الهيليوم", "الانشطار النووي لليورانيوم", "الاحتراق الكيميائي للكربون", "التحلل الإشعاعي للرصاص"], ans: 0, fact: "تندمج أنوية الهيدروجين تحت حرارة وضغط هائلين لتكوّن الهيليوم وتطلق طاقة هائلة." },
+      { cat: "علوم وفضاء", diff: "hard", q: "ما اسم الظاهرة التي تزداد فيها تردد الموجة عندما يقترب المصدر من الراصد؟", opts: ["تأثير دوبلر (Doppler Effect)", "التشتت الكروماتي", "الظاهرة الكهروضوئية", "التداخل الهدام"], ans: 0, fact: "يظهر تأثير دوبلر في الصوت والضوء ويُستخدم في قياس سرعات الأجسام والنجوم." },
+
+      { cat: "رياضيات ومنطق", diff: "easy", q: "كم يساوي مجموع قياسات الزوايا الداخلية لأي مثلث؟", opts: ["180 درجة", "360 درجة", "90 درجة", "270 درجة"], ans: 0, fact: "مجموع زوايا أي مثلث في الهندسة الإقليدية يساوي دائماً 180 درجة." },
+      { cat: "رياضيات ومنطق", diff: "easy", q: "ما هو العدد الأولي الزوجي الوحيد في الرياضيات؟", opts: ["العدد 2", "العدد 0", "العدد 4", "العدد 1"], ans: 0, fact: "العدد 2 لا يقبل القسمة إلا على نفسه وعلى الواحد الصحيح." },
+      { cat: "رياضيات ومنطق", diff: "easy", q: "كم يساوي الجذر التربيعي للعدد 144؟", opts: ["12", "14", "16", "10"], ans: 0, fact: "لأن 12 × 12 = 144." },
+      { cat: "رياضيات ومنطق", diff: "easy", q: "كم دقيقة توجد في ثلاث ساعات ونصف؟", opts: ["210 دقائق", "180 دقيقة", "240 دقيقة", "195 دقيقة"], ans: 0, fact: "3 ساعات = 180 دقيقة + 30 دقيقة = 210 دقائق." },
+      { cat: "رياضيات ومنطق", diff: "medium", q: "إذا كان محيط مربع يساوي 36 سم، فكم تبلغ مساحته؟", opts: ["81 سم²", "36 سم²", "18 سم²", "64 سم²"], ans: 0, fact: "طول الضلع = 36 ÷ 4 = 9 سم، والمساحة = 9 × 9 = 81 سم²." },
+      { cat: "رياضيات ومنطق", diff: "medium", q: "ما العدد التالي في متتالية فيبوناتشي: 1 ، 1 ، 2 ، 3 ، 5 ، 8 ، ...؟", opts: ["13", "11", "12", "15"], ans: 0, fact: "كل عدد يساوي مجموع العددين السابقين له (5 + 8 = 13)." },
+      { cat: "رياضيات ومنطق", diff: "medium", q: "ما قيمة 25% من العدد 200؟", opts: ["50", "25", "75", "100"], ans: 0, fact: "25% تعادل الربع، وربع العدد 200 هو 50." },
+      { cat: "رياضيات ومنطق", diff: "hard", q: "إذا كان 3 رسامين يرسمون 3 لوحات في 3 ساعات، فكم ساعة يحتاج 10 رسامين لرسم 10 لوحات؟", opts: ["3 ساعات", "10 ساعات", "ساعة واحدة", "30 ساعة"], ans: 0, fact: "كل رسام يرسم لوحته الخاصة بالتوازي خلال 3 ساعات." },
+      { cat: "رياضيات ومنطق", diff: "hard", q: "إذا كان عمر أب الآن 42 سنة وعمر ابنه 14 سنة، فبعد كم سنة يصبح عمر الأب ضعف عمر ابنه؟", opts: ["14 سنة", "7 سنوات", "21 سنة", "10 سنوات"], ans: 0, fact: "بعد 14 سنة يصبح الأب 56 والابن 28، و56 ضعف 28." },
+      { cat: "رياضيات ومنطق", diff: "hard", q: "ما مجموع أول 10 أعداد صحيحة موجبة (1 + 2 + ... + 10)؟", opts: ["55", "45", "50", "60"], ans: 0, fact: "باستخدام الصيغة n(n+1)/2: 10 × 11 ÷ 2 = 55." },
+
+      { cat: "تاريخ وجغرافيا", diff: "easy", q: "ما هي أكبر قارة في العالم من حيث المساحة؟", opts: ["آسيا", "أفريقيا", "أمريكا الشمالية", "أوروبا"], ans: 0, fact: "تغطي قارة آسيا نحو 30% من مساحة اليابسة على كوكب الأرض." },
+      { cat: "تاريخ وجغرافيا", diff: "easy", q: "ما هو أطول نهر في قارة أفريقيا والعالم؟", opts: ["نهر النيل", "نهر الكونغو", "نهر النيجر", "نهر الفولغا"], ans: 0, fact: "يمتد نهر النيل شمالاً عبر أفريقيا ليصب في البحر الأبيض المتوسط." },
+      { cat: "تاريخ وجغرافيا", diff: "easy", q: "ما هو أكبر محيط على وجه الأرض؟", opts: ["المحيط الهادئ", "المحيط الأطلسي", "المحيط الهندي", "المحيط المتجمد الجنوبي"], ans: 0, fact: "يغطي المحيط الهادئ مساحة تفوق جميع القارات مجتمعة." },
+      { cat: "تاريخ وجغرافيا", diff: "easy", q: "ما هي عاصمة المملكة العربية السعودية؟", opts: ["الرياض", "جدة", "مكة المكرمة", "الدمام"], ans: 0, fact: "الرياض هي عاصمة المملكة العربية السعودية." },
+      { cat: "تاريخ وجغرافيا", diff: "medium", q: "من هو رائد الهندسة الميكانيكية المسلم الملقب بـ 'أبي الروبوتات' وصاحب كتاب الحيل؟", opts: ["بديع الزمان الجزري", "عباس بن فرناس", "جابر بن حيان", "البيروني"], ans: 0, fact: "صمم الجزري آلات وساعات مائية ذاتية الحركة في القرن الثاني عشر." },
+      { cat: "تاريخ وجغرافيا", diff: "medium", q: "ما هي القارة الوحيدة في العالم التي لا تحتوي على أي صحراء حارة؟", opts: ["أوروبا", "أستراليا", "أمريكا الجنوبية", "آسيا"], ans: 0, fact: "تخلو قارة أوروبا من الصحاري الحارة." },
+      { cat: "تاريخ وجغرافيا", diff: "medium", q: "أي مضيق يفصل بين قارة آسيا وأوروبا في مدينة إسطنبول؟", opts: ["مضيق البوسفور", "مضيق جبل طارق", "مضيق بيرينغ", "مضيق ملقا"], ans: 0, fact: "يربط مضيق البوسفور بين البحر الأسود وبحر مرمرة ويفصل شطري إسطنبول." },
+      { cat: "تاريخ وجغرافيا", diff: "hard", q: "من هو العالم المسلم الذي ألف كتاب 'المختصر في حساب الجبر والمقابلة'؟", opts: ["محمد بن موسى الخوارزمي", "ابن الهيثم", "ابن سينا", "أبو بكر الرازي"], ans: 0, fact: "وضع الخوارزمي أسس علم الجبر ومن اسمه اشتُقت كلمة الخوارزميات." },
+      { cat: "تاريخ وجغرافيا", diff: "hard", q: "ما هي أصغر دولة في العالم من حيث المساحة؟", opts: ["الفاتيكان", "موناكو", "سان مارينو", "ليختنشتاين"], ans: 0, fact: "تبلغ مساحة دولة الفاتيكان نحو 0.49 كيلومتر مربع فقط." },
+      { cat: "تاريخ وجغرافيا", diff: "hard", q: "ما هو أعمق نقطة بحرية معروفة على سطح الأرض؟", opts: ["خندق ماريانا", "خندق بورتوريكو", "خندق جاوة", "خندق تونغا"], ans: 0, fact: "يقع خندق ماريانا في غرب المحيط الهادئ ويصل عمقه لنحو 11 كيلومتراً." },
+
+      { cat: "ثقافة عامة", diff: "easy", q: "كم عدد ألوان قوس قزح الأساسية المرئية؟", opts: ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], ans: 0, fact: "ألوان الطيف السبعة هي: الأحمر، البرتقالي، الأصفر، الأخضر، الأزرق، النيلي، البنفسجي." },
+      { cat: "ثقافة عامة", diff: "easy", q: "ما هو أسرع حيوان بري في العالم؟", opts: ["الفهد (الشيتا)", "الأسد", "الغزال", "النمر"], ans: 0, fact: "تصل سرعة الفهد إلى نحو 110-120 كم/ساعة لمسافات قصيرة." },
+      { cat: "ثقافة عامة", diff: "easy", q: "كم عدد أيام السنة الكبيسة في التقويم الميلادي؟", opts: ["366 يوماً", "365 يوماً", "364 يوماً", "360 يوماً"], ans: 0, fact: "تُضاف في السنة الكبيسة يوم واحد ليصبح شهر فبراير 29 يوماً." },
+      { cat: "ثقافة عامة", diff: "medium", q: "كم عدد مربعات رقعة الشطرنج القياسية؟", opts: ["64 مربعاً", "32 مربعاً", "48 مربعاً", "81 مربعاً"], ans: 0, fact: "رقعة الشطرنج 8 × 8 = 64 مربعاً." },
+      { cat: "ثقافة عامة", diff: "medium", q: "ما هو الحيوان الذي يمتلك ثلاثة قلوب؟", opts: ["الأخطبوط", "الدلفين", "القرش", "الحوت الأزرق"], ans: 0, fact: "للأخطبوط قلب رئيسي وقلبان للخياشيم." },
+      { cat: "ثقافة عامة", diff: "medium", q: "كم عدد حروف اللغة العربية الهجائية؟", opts: ["28 حرفاً", "26 حرفاً", "29 حرفاً", "30 حرفاً"], ans: 0, fact: "تتألف حروف الهجاء العربية الأساسية من 28 حرفاً." },
+      { cat: "ثقافة عامة", diff: "hard", q: "ما هي المادة الطبيعية الأكثر صلابة على وجه الأرض؟", opts: ["الألماس", "التيتانيوم", "الكوارتز", "الجرافيت"], ans: 0, fact: "يتكون الألماس من ذرات الكربون المرتبطة ببنية بلورية شديدة الصلابة." },
+      { cat: "ثقافة عامة", diff: "hard", q: "أي حاسة لدى الإنسان لا تمر إشاراتها عبر منطقة 'المهاد' في الدماغ قبل الوصول للقشرة الدماغية؟", opts: ["حاسة الشم", "حاسة السمع", "حاسة البصر", "حاسة التذوق"], ans: 0, fact: "ترتبط إشارات الشم مباشرة بالبصلة الشمية." },
+      { cat: "ثقافة عامة", diff: "hard", q: "ما هو العنصر الكيميائي الذي يحمل العدد الذري 1؟", opts: ["الهيدروجين", "الهيليوم", "الليثيوم", "الكربون"], ans: 0, fact: "الهيدروجين هو أخف العناصر وأكثرها وفرة في الكون وعدده الذري 1." },
+
+      { cat: "رياضة وكورة", diff: "easy", q: "كم عدد اللاعبين الأساسيين في فريق كرة القدم داخل الملعب لكل فريق؟", opts: ["11 لاعباً", "10 لاعبين", "9 لاعبين", "12 لاعباً"], ans: 0, fact: "يتكون كل فريق في كرة القدم من 11 لاعباً أساسياً بينهم حارس المرمى." },
+      { cat: "رياضة وكورة", diff: "easy", q: "كم تبلغ المدة القانونية الأساسية لمباراة كرة القدم؟", opts: ["90 دقيقة", "80 دقيقة", "60 دقيقة", "100 دقيقة"], ans: 0, fact: "تُقسم مباراة كرة القدم إلى شوطين مدة كل شوط 45 دقيقة." },
+      { cat: "رياضة وكورة", diff: "easy", q: "كم عدد لاعبي فريق كرة السلة الأساسيين داخل الملعب لكل فريق؟", opts: ["5 لاعبين", "6 لاعبين", "7 لاعبين", "4 لاعبين"], ans: 0, fact: "يلعب كل فريق في كرة السلة بـ 5 لاعبين أساسيين داخل الملعب." },
+      { cat: "رياضة وكورة", diff: "medium", q: "كل كم سنة تُقام بطولة كأس العالم لكرة القدم للمنتخبات؟", opts: ["كل 4 سنوات", "كل سنتين", "كل 3 سنوات", "كل 5 سنوات"], ans: 0, fact: "تُقام بطولة كأس العالم لكرة القدم مرة واحدة كل 4 سنوات." },
+      { cat: "رياضة وكورة", diff: "medium", q: "كم تبلغ المسافة المعتمدة لسباق الماراثون الأولمبي الرسمي؟", opts: ["42.195 كيلومتراً", "21.097 كيلومتراً", "30 كيلومتراً", "50 كيلومتراً"], ans: 0, fact: "تبلغ مسافة الماراثون الأولمبي 42.195 كم." },
+      { cat: "رياضة وكورة", diff: "medium", q: "أي بطولة تُعد أقدم بطولة تنس في العالم وتُقام على الملاعب العشبية في لندن؟", opts: ["بطولة ويمبلدون", "بطولة رولان غاروس", "بطولة أمريكا المفتوحة", "بطولة أستراليا المفتوحة"], ans: 0, fact: "انطلقت بطولة ويمبلدون عام 1877م." },
+      { cat: "رياضة وكورة", diff: "hard", q: "أي منتخب فاز بأكبر عدد من ألقاب كأس العالم لكرة القدم عبر التاريخ؟", opts: ["منتخب البرازيل", "منتخب ألمانيا", "منتخب إيطاليا", "منتخب الأرجنتين"], ans: 0, fact: "يتصدر منتخب البرازيل سجل الفائزين بكأس العالم بخمسة ألقاب." },
+      { cat: "رياضة وكورة", diff: "hard", q: "في كرة القدم، كم تبلغ المسافة القانونية بين نقطة ركلة الجزاء وخط المرمى؟", opts: ["11 متراً (12 ياردة)", "9.15 أمتار", "16.5 متراً", "7.32 أمتار"], ans: 0, fact: "تقع نقطة ركلة الجزاء على بُعد 11 متراً (12 ياردة) من منتصف خط المرمى." },
+      { cat: "رياضة وكورة", diff: "hard", q: "كم يبلغ الارتفاع القياسي لحلقة كرة السلة عن سطح الأرض؟", opts: ["3.05 أمتار (10 أقدام)", "2.50 متر", "3.50 أمتار", "2.75 متر"], ans: 0, fact: "يبلغ ارتفاع حلقة كرة السلة القياسية 10 أقدام أي نحو 3.05 أمتار." }
+    ];
+
+    class SoundEngine {
+      constructor() {
+        this.muted = false;
+        this.ctx = null;
+      }
+      ensureCtx() {
+        if (this.muted) return null;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!this.ctx) this.ctx = new AudioCtx();
+        if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+        return this.ctx;
+      }
+      tone(freq, durSec, type = "sine", delaySec = 0, gainVal = 0.08) {
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime + delaySec;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(gainVal, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + durSec);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + durSec + 0.02);
+        } catch (_) {}
+      }
+      tensionTick(timeLeft) {
+        if (timeLeft <= 3) this.tone(1040, 0.09, "square", 0, 0.06);
+        else if (timeLeft <= 6) this.tone(860, 0.075, "triangle", 0, 0.07);
+        else if (timeLeft <= 10) this.tone(680, 0.06, "sine", 0, 0.07);
+        else this.tone(460, 0.04, "sine", 0, 0.04);
+      }
+      correctCheer() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, i) => this.tone(n, 0.14, "triangle", i * 0.09, 0.1));
+      }
+      wrongOrTimeout() {
+        this.tone(220, 0.24, "sawtooth", 0, 0.07);
+      }
+      transferAlert() {
+        this.tone(740, 0.11, "sine", 0, 0.08);
+        this.tone(880, 0.12, "sine", 0.11, 0.08);
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    const state = {
+      screen: "setup",
+      blueName: "الفريق الأزرق",
+      redName: "الفريق الأحمر",
+      selectedCats: Array.from(new Set(QUESTIONS_DB.map(q => q.cat))),
+      diffMode: "mixed",
+      steps: { blue: 0, red: 0 },
+      roundWins: { blue: 0, red: 0 },
+      totalCorrect: { blue: 0, red: 0 },
+      roundResults: [null, null, null],
+      currentRound: 1,
+      roundWinner: null,
+      activeTeam: "blue",
+      isStolenAttempt: false,
+      currentQuestion: null,
+      questionAnswered: false,
+      timeLeft: TURN_SECONDS,
+      timerId: null,
+      usedIds: new Set()
+    };
+
+    const screenRoot = document.getElementById("screenRoot");
+    const muteBtn = document.getElementById("muteBtn");
+    const setupBtn = document.getElementById("setupBtn");
+
+    muteBtn.addEventListener("click", () => {
+      state.muted = !state.muted;
+      sound.muted = state.muted;
+      muteBtn.textContent = state.muted ? "🔇 الصوت: مكتوم" : "🔊 الصوت: مفعّل";
+    });
+
+    setupBtn.addEventListener("click", () => {
+      stopTimer();
+      state.screen = "setup";
+      render();
+    });
+
+    function stopTimer() {
+      if (state.timerId !== null) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function teamLabel(teamKey) {
+      const val = teamKey === "blue" ? state.blueName : state.redName;
+      const clean = (val || "").trim();
+      if (clean) return clean;
+      return teamKey === "blue" ? "الفريق الأزرق" : "الفريق الأحمر";
+    }
+
+    function otherTeam(teamKey) {
+      return teamKey === "blue" ? "red" : "blue";
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function pickQuestion() {
+      const catSet = new Set(state.selectedCats);
+      let pool = [];
+
+      QUESTIONS_DB.forEach((item, idx) => {
+        if (state.usedIds.has(idx)) return;
+        if (!catSet.has(item.cat)) return;
+        if (state.diffMode !== "mixed" && item.diff !== state.diffMode) return;
+        pool.push({ idx, item });
+      });
+
+      if (pool.length === 0) {
+        state.usedIds.clear();
+        QUESTIONS_DB.forEach((item, idx) => {
+          if (!catSet.has(item.cat)) return;
+          if (state.diffMode !== "mixed" && item.diff !== state.diffMode) return;
+          pool.push({ idx, item });
+        });
+      }
+
+      if (pool.length === 0) {
+        pool = QUESTIONS_DB.map((item, idx) => ({ idx, item }));
+      }
+
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      state.usedIds.add(chosen.idx);
+
+      const correctText = chosen.item.opts[chosen.item.ans];
+      const shuffledOpts = shuffleArray(chosen.item.opts);
+      const newAns = shuffledOpts.indexOf(correctText);
+
+      return {
+        cat: chosen.item.cat,
+        diff: chosen.item.diff,
+        q: chosen.item.q,
+        opts: shuffledOpts,
+        ans: newAns,
+        fact: chosen.item.fact
+      };
+    }
+
+    function startMatch() {
+      state.roundWins = { blue: 0, red: 0 };
+      state.totalCorrect = { blue: 0, red: 0 };
+      state.roundResults = [null, null, null];
+      state.currentRound = 1;
+      state.usedIds.clear();
+      startRound(1, "blue");
+    }
+
+    function startRound(roundNum, starterTeam) {
+      stopTimer();
+      state.screen = "arena";
+      state.currentRound = roundNum;
+      state.steps = { blue: 0, red: 0 };
+      state.activeTeam = starterTeam;
+      state.isStolenAttempt = false;
+      state.questionAnswered = false;
+      state.currentQuestion = pickQuestion();
+      state.timeLeft = TURN_SECONDS;
+      render();
+      beginTurnTimer();
+    }
+
+    function beginTurnTimer() {
+      stopTimer();
+      updateTimerUI();
+      state.timerId = setInterval(() => {
+        if (state.screen !== "arena" || state.questionAnswered) {
+          stopTimer();
+          return;
+        }
+        state.timeLeft -= 1;
+        updateTimerUI();
+        if (state.timeLeft > 0) {
+          sound.tensionTick(state.timeLeft);
+        } else {
+          stopTimer();
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById("timerBox");
+      if (!el) return;
+      el.textContent = `⏱️ الوقت المتبقي: ${state.timeLeft} ثانية`;
+      if (state.timeLeft <= 5) el.style.color = "#fb7185";
+      else if (state.timeLeft <= 10) el.style.color = "#fbbf24";
+      else el.style.color = "#34d399";
+    }
+
+    function handleAnswer(chosenIdx) {
+      if (state.questionAnswered || !state.currentQuestion) return;
+      stopTimer();
+
+      const q = state.currentQuestion;
+      const pts = (DIFFICULTY_INFO[q.diff] || DIFFICULTY_INFO.easy).points;
+      const teamName = teamLabel(state.activeTeam);
+      const optBtns = Array.from(document.querySelectorAll(".opt-btn"));
+      const fb = document.getElementById("feedbackBox");
+      const nextWrap = document.getElementById("footerAction");
+
+      if (chosenIdx === q.ans) {
+        state.questionAnswered = true;
+        optBtns.forEach(b => (b.disabled = true));
+        if (optBtns[chosenIdx]) optBtns[chosenIdx].classList.add("correct");
+
+        state.steps[state.activeTeam] = Math.min(STEPS_TO_WIN_ROUND, state.steps[state.activeTeam] + pts);
+        state.totalCorrect[state.activeTeam] += 1;
+        sound.correctCheer();
+
+        const prefix = state.isStolenAttempt ? "🎯 سرقة ناجحة! " : "✅ إجابة صحيحة! ";
+        fb.className = "feedback-box show ok";
+        fb.textContent = `${prefix}يتقدم ${teamName} بمقدار +${pts} خطوة. — ${q.fact}`;
+
+        refreshScoreboardAndTrack();
+
+        if (state.steps[state.activeTeam] >= STEPS_TO_WIN_ROUND) {
+          setTimeout(() => finishRound(state.activeTeam), 950);
+        } else {
+          state.activeTeam = otherTeam(state.activeTeam);
+          nextWrap.innerHTML = `<button id="nextQBtn" class="btn-next" type="button">السؤال التالي ⬅️</button>`;
+          document.getElementById("nextQBtn").addEventListener("click", loadNextQuestion);
+        }
+      } else {
+        if (optBtns[chosenIdx]) optBtns[chosenIdx].classList.add("wrong");
+        sound.wrongOrTimeout();
+
+        if (!state.isStolenAttempt) {
+          state.questionAnswered = true;
+          optBtns.forEach(b => (b.disabled = true));
+          const rival = otherTeam(state.activeTeam);
+          const rivalName = teamLabel(rival);
+
+          fb.className = "feedback-box show bad";
+          fb.textContent = `❌ إجابة خاطئة من ${teamName}! تنتقل فرصة السرقة إلى ${rivalName}...`;
+          sound.transferAlert();
+
+          state.activeTeam = rival;
+          setTimeout(() => {
+            if (state.screen !== "arena") return;
+            state.questionAnswered = false;
+            state.isStolenAttempt = true;
+            state.timeLeft = TURN_SECONDS;
+            renderArenaQuestionOnly();
+            beginTurnTimer();
+          }, 1150);
+        } else {
+          state.questionAnswered = true;
+          optBtns.forEach(b => (b.disabled = true));
+          if (optBtns[q.ans]) optBtns[q.ans].classList.add("correct");
+
+          fb.className = "feedback-box show warn";
+          fb.textContent = `⚠️ لم تُوفّق ${teamName} في السرقة. الإجابة الصحيحة: (${q.opts[q.ans]}). — ${q.fact}`;
+          state.activeTeam = otherTeam(state.activeTeam);
+          nextWrap.innerHTML = `<button id="nextQBtn" class="btn-next" type="button">السؤال التالي ⬅️</button>`;
+          document.getElementById("nextQBtn").addEventListener("click", loadNextQuestion);
+        }
+      }
+    }
+
+    function handleTimeout() {
+      if (state.questionAnswered || !state.currentQuestion) return;
+      state.questionAnswered = true;
+      Array.from(document.querySelectorAll(".opt-btn")).forEach(b => (b.disabled = true));
+      sound.wrongOrTimeout();
+
+      const q = state.currentQuestion;
+      const teamName = teamLabel(state.activeTeam);
+      const fb = document.getElementById("feedbackBox");
+      const nextWrap = document.getElementById("footerAction");
+
+      if (!state.isStolenAttempt) {
+        const rival = otherTeam(state.activeTeam);
+        const rivalName = teamLabel(rival);
+        fb.className = "feedback-box show warn";
+        fb.textContent = `⏰ انتهى وقت ${teamName}! فرصة السرقة الآن لدى ${rivalName}...`;
+        sound.transferAlert();
+
+        state.activeTeam = rival;
+        setTimeout(() => {
+          if (state.screen !== "arena") return;
+          state.questionAnswered = false;
+          state.isStolenAttempt = true;
+          state.timeLeft = TURN_SECONDS;
+          renderArenaQuestionOnly();
+          beginTurnTimer();
+        }, 1150);
+      } else {
+        const optBtns = Array.from(document.querySelectorAll(".opt-btn"));
+        if (optBtns[q.ans]) optBtns[q.ans].classList.add("correct");
+        fb.className = "feedback-box show warn";
+        fb.textContent = `⏰ انتهى الوقت أيضاً! الإجابة الصحيحة: (${q.opts[q.ans]}). — ${q.fact}`;
+        state.activeTeam = otherTeam(state.activeTeam);
+        nextWrap.innerHTML = `<button id="nextQBtn" class="btn-next" type="button">السؤال التالي ⬅️</button>`;
+        document.getElementById("nextQBtn").addEventListener("click", loadNextQuestion);
+      }
+    }
+
+    function loadNextQuestion() {
+      stopTimer();
+      state.questionAnswered = false;
+      state.isStolenAttempt = false;
+      state.currentQuestion = pickQuestion();
+      state.timeLeft = TURN_SECONDS;
+      renderArenaQuestionOnly();
+      beginTurnTimer();
+    }
+
+    function finishRound(winnerTeam) {
+      stopTimer();
+      state.roundResults[state.currentRound - 1] = winnerTeam;
+      state.roundWins[winnerTeam] += 1;
+      state.roundWinner = winnerTeam;
+
+      if (state.roundWins[winnerTeam] >= ROUNDS_TO_WIN_MATCH || state.currentRound >= 3) {
+        state.screen = "match_end";
+      } else {
+        state.screen = "round_end";
+      }
+      render();
+    }
+
+    function render() {
+      if (state.screen === "setup") renderSetup();
+      else if (state.screen === "arena") renderArena();
+      else if (state.screen === "round_end") renderRoundEnd();
+      else if (state.screen === "match_end") renderMatchEnd();
+    }
+
+    function renderSetup() {
+      const allCats = Array.from(new Set(QUESTIONS_DB.map(q => q.cat)));
+      screenRoot.innerHTML = `
+        <section class="card">
+          <h2 class="section-title">إعدادات المباراة قبل الانطلاق</h2>
+
+          <div class="grid-2">
+            <div class="team-box blue">
+              <label for="blueInput">🔵 اسم الفريق الأزرق</label>
+              <input id="blueInput" type="text" value="${escapeHtml(state.blueName)}" />
+            </div>
+            <div class="team-box red">
+              <label for="redInput">🔴 اسم الفريق الأحمر</label>
+              <input id="redInput" type="text" value="${escapeHtml(state.redName)}" />
+            </div>
+          </div>
+
+          <div class="sub-box">
+            <div class="sub-header">
+              <strong>📚 اختر الفئات المشاركة:</strong>
+              <div class="mini-btns">
+                <button id="selectAllCats" class="btn-mini" type="button">تحديد الكل</button>
+                <button id="clearAllCats" class="btn-mini" type="button">إلغاء الكل</button>
+              </div>
+            </div>
+            <div class="checks-grid">
+              ${allCats.map(cat => {
+                const checked = state.selectedCats.includes(cat) ? "checked" : "";
+                return `
+                  <label class="check-item">
+                    <input type="checkbox" class="cat-chk" value="${escapeHtml(cat)}" ${checked} />
+                    <span>${escapeHtml(cat)}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="sub-box">
+            <div class="sub-header"><strong>🎯 مستوى الصعوبة والنقاط:</strong></div>
+            <div class="checks-grid">
+              ${[
+                ["mixed", "⚡ متدرج / مختلط (+1 / +2 / +3)"],
+                ["easy", "🟢 سهل فقط (+1 خطوة)"],
+                ["medium", "🟡 متوسط فقط (+2 خطوة)"],
+                ["hard", "🔴 صعب فقط (+3 خطوات)"]
+              ].map(([val, lbl]) => `
+                <label class="radio-item">
+                  <input type="radio" name="diffMode" value="${val}" ${state.diffMode === val ? "checked" : ""} />
+                  <span>${lbl}</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+
+          <p class="rules-note">
+            🏁 قواعد الفوز: أول روبوت يصل إلى ${STEPS_TO_WIN_ROUND} خطوات يفوز بالجولة • الفائز بجولتين من أصل 3 يحسم المباراة • مهلة السؤال ${TURN_SECONDS} ثانية مع فرصة سرقة للخصم عند الخطأ أو انتهاء الوقت.
+          </p>
+
+          <div id="setupErr" class="err-msg"></div>
+          <div style="text-align:center;">
+            <button id="startMatchBtn" class="btn-primary" type="button">🚀 ابدأ السباق الآن</button>
+          </div>
+        </section>
+      `;
+
+      document.getElementById("selectAllCats").addEventListener("click", () => {
+        document.querySelectorAll(".cat-chk").forEach(c => (c.checked = true));
+      });
+      document.getElementById("clearAllCats").addEventListener("click", () => {
+        document.querySelectorAll(".cat-chk").forEach(c => (c.checked = false));
+      });
+
+      document.getElementById("startMatchBtn").addEventListener("click", () => {
+        const chosenCats = Array.from(document.querySelectorAll(".cat-chk"))
+          .filter(c => c.checked)
+          .map(c => c.value);
+
+        if (chosenCats.length === 0) {
+          document.getElementById("setupErr").textContent = "⚠️ يرجى اختيار فئة واحدة على الأقل لبدء السباق.";
+          return;
+        }
+
+        state.blueName = document.getElementById("blueInput").value.trim() || "الفريق الأزرق";
+        state.redName = document.getElementById("redInput").value.trim() || "الفريق الأحمر";
+        state.selectedCats = chosenCats;
+        const checkedRadio = document.querySelector('input[name="diffMode"]:checked');
+        state.diffMode = checkedRadio ? checkedRadio.value : "mixed";
+
+        startMatch();
+      });
+    }
+
+    function renderArena() {
+      screenRoot.innerHTML = `
+        <section class="scoreboard">
+          <div id="blueScore" class="team-score blue"></div>
+          <div class="center-clock">
+            <div id="roundLabel" class="round-pill"></div>
+            <div id="timerBox" class="timer-box">⏱️ الوقت المتبقي: ${state.timeLeft} ثانية</div>
+          </div>
+          <div id="redScore" class="team-score red"></div>
+        </section>
+
+        <div id="roundsStrip" class="rounds-strip"></div>
+
+        <section class="track-wrap">
+          <svg id="raceTrack" viewBox="0 0 860 150" preserveAspectRatio="none"></svg>
+        </section>
+
+        <section id="questionCard" class="card"></section>
+      `;
+
+      refreshScoreboardAndTrack();
+      renderArenaQuestionOnly();
+    }
+
+    function renderArenaQuestionOnly() {
+      const q = state.currentQuestion;
+      if (!q) return;
+      const diffMeta = DIFFICULTY_INFO[q.diff] || DIFFICULTY_INFO.easy;
+      const teamName = teamLabel(state.activeTeam);
+      const turnClass = state.activeTeam === "blue" ? "blue" : "red";
+      const turnIcon = state.activeTeam === "blue" ? "🔵" : "🔴";
+      const stealTag = state.isStolenAttempt ? " (فرصة سرقة!)" : "";
+      const labels = ["أ", "ب", "ج", "د"];
+
+      const card = document.getElementById("questionCard");
+      if (!card) return;
+
+      card.innerHTML = `
+        <div class="q-meta-row">
+          <span class="turn-badge ${turnClass}">${turnIcon} دور: ${escapeHtml(teamName)}${stealTag}</span>
+          <span class="q-info" style="color:${diffMeta.color}">
+            الفئة: ${escapeHtml(q.cat)} | ${diffMeta.label} | النقاط: +${diffMeta.points} خطوة
+          </span>
+        </div>
+
+        <div class="q-text">${escapeHtml(q.q)}</div>
+
+        <div class="options-grid">
+          ${q.opts.map((opt, idx) => `
+            <button class="opt-btn" type="button" data-idx="${idx}">
+              ${labels[idx]}) ${escapeHtml(opt)}
+            </button>
+          `).join("")}
+        </div>
+
+        <div id="feedbackBox" class="feedback-box"></div>
+        <div id="footerAction" class="footer-action"></div>
+      `;
+
+      card.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          handleAnswer(Number(btn.getAttribute("data-idx")));
+        });
+      });
+
+      drawTrackSvg();
+    }
+
+    function refreshScoreboardAndTrack() {
+      const bEl = document.getElementById("blueScore");
+      const rEl = document.getElementById("redScore");
+      const rlEl = document.getElementById("roundLabel");
+      const strip = document.getElementById("roundsStrip");
+
+      if (bEl) bEl.textContent = `🔵 ${teamLabel("blue")} | جولات: ${state.roundWins.blue} | خطوات: ${state.steps.blue}/${STEPS_TO_WIN_ROUND}`;
+      if (rEl) rEl.textContent = `🔴 ${teamLabel("red")} | جولات: ${state.roundWins.red} | خطوات: ${state.steps.red}/${STEPS_TO_WIN_ROUND}`;
+      if (rlEl) rlEl.textContent = `الجولة ${state.currentRound} من 3`;
+
+      if (strip) {
+        strip.innerHTML = state.roundResults.map((res, i) => {
+          if (res === "blue") return `<div class="round-badge win-blue">الجولة ${i + 1}: 🔵 ${escapeHtml(teamLabel("blue"))}</div>`;
+          if (res === "red") return `<div class="round-badge win-red">الجولة ${i + 1}: 🔴 ${escapeHtml(teamLabel("red"))}</div>`;
+          return `<div class="round-badge">الجولة ${i + 1}: لم تُحسم</div>`;
+        }).join("");
+      }
+
+      drawTrackSvg();
+    }
+
+    function drawTrackSvg() {
+      const svg = document.getElementById("raceTrack");
+      if (!svg) return;
+
+      const leftPad = 76;
+      const rightPad = 76;
+      const usableW = 860 - leftPad - rightPad;
+      const finishX = leftPad + usableW;
+
+      const lanes = [
+        { key: "red", y: 42, color: "#ef4444", accent: "#fda4af", label: "أحمر" },
+        { key: "blue", y: 108, color: "#3b82f6", accent: "#93c5fd", label: "أزرق" }
+      ];
+
+      let parts = [];
+      parts.push(`<line x1="${finishX}" y1="12" x2="${finishX}" y2="138" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6,4" />`);
+      parts.push(`<text x="${finishX + 32}" y="72" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle">🏁 هدف</text>`);
+
+      lanes.forEach(lane => {
+        parts.push(`<text x="34" y="${lane.y + 4}" fill="${lane.accent}" font-size="13" font-weight="bold" text-anchor="middle">${lane.label}</text>`);
+        parts.push(`<line x1="${leftPad}" y1="${lane.y + 14}" x2="${finishX}" y2="${lane.y + 14}" stroke="#1e293b" stroke-width="5" stroke-linecap="round" />`);
+
+        for (let s = 0; s <= STEPS_TO_WIN_ROUND; s++) {
+          const px = leftPad + (usableW * s) / STEPS_TO_WIN_ROUND;
+          const fillDot = s <= state.steps[lane.key] ? lane.color : "#334155";
+          parts.push(`<circle cx="${px}" cy="${lane.y + 14}" r="${s === STEPS_TO_WIN_ROUND ? 6 : 4}" fill="${fillDot}" />`);
+          if (lane.key === "blue") {
+            parts.push(`<text x="${px}" y="${lane.y + 30}" fill="#64748b" font-size="10" text-anchor="middle">${s}</text>`);
+          }
+        }
+
+        const curStep = Math.min(state.steps[lane.key], STEPS_TO_WIN_ROUND);
+        const botX = leftPad + (usableW * curStep) / STEPS_TO_WIN_ROUND;
+        const botY = lane.y - 2;
+        const isTurn = state.activeTeam === lane.key && !state.questionAnswered;
+
+        if (isTurn) {
+          parts.push(`<circle cx="${botX}" cy="${botY}" r="25" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="4,3" />`);
+        }
+
+        parts.push(`
+          <g transform="translate(${botX}, ${botY})">
+            <line x1="0" y1="-22" x2="0" y2="-15" stroke="${lane.accent}" stroke-width="2" />
+            <circle cx="0" cy="-24" r="3.5" fill="#facc15" />
+            <rect x="-11" y="-15" width="22" height="12" rx="3" fill="#0f172a" stroke="${lane.color}" stroke-width="2" />
+            <circle cx="-5" cy="-9" r="2.3" fill="${lane.accent}" />
+            <circle cx="5" cy="-9" r="2.3" fill="${lane.accent}" />
+            <rect x="-13" y="-2" width="26" height="12" rx="3" fill="#1e293b" stroke="${lane.color}" stroke-width="2" />
+            <circle cx="-8" cy="12" r="4" fill="#334155" stroke="${lane.accent}" stroke-width="1.5" />
+            <circle cx="8" cy="12" r="4" fill="#334155" stroke="${lane.accent}" stroke-width="1.5" />
+          </g>
+        `);
+      });
+
+      svg.innerHTML = parts.join("");
+    }
+
+    function renderRoundEnd() {
+      const winnerName = teamLabel(state.roundWinner);
+      const nextRound = state.currentRound + 1;
+      const nextStarter = nextRound % 2 === 0 ? "red" : "blue";
+
+      screenRoot.innerHTML = `
+        <section class="card summary-box">
+          <div class="champ-title" style="color:#facc15;">🏆 فوز ${escapeHtml(winnerName)} بالجولة ${state.currentRound}!</div>
+          <p style="font-weight:700; margin-bottom:20px;">
+            النتيجة الحالية للجولات: 🔴 ${escapeHtml(teamLabel("red"))} (${state.roundWins.red}) — 🔵 ${escapeHtml(teamLabel("blue"))} (${state.roundWins.blue})
+          </p>
+          <button id="nextRoundBtn" class="btn-primary" type="button">بدء الجولة ${nextRound} ➡️</button>
+        </section>
+      `;
+
+      document.getElementById("nextRoundBtn").addEventListener("click", () => {
+        startRound(nextRound, nextStarter);
+      });
+    }
+
+    function renderMatchEnd() {
+      const blueName = teamLabel("blue");
+      const redName = teamLabel("red");
+      let champText = "🤝 تعادل في الجولات!";
+      let champColor = "#facc15";
+
+      if (state.roundWins.blue > state.roundWins.red) {
+        champText = `🥇 بطل المباراة: 🔵 ${blueName}`;
+        champColor = "#93c5fd";
+      } else if (state.roundWins.red > state.roundWins.blue) {
+        champText = `🥇 بطل المباراة: 🔴 ${redName}`;
+        champColor = "#fda4af";
+      }
+
+      screenRoot.innerHTML = `
+        <section class="card summary-box">
+          <h2 class="section-title" style="text-align:center;">🎉 نهاية المباراة — لوحة التتويج</h2>
+          <div class="champ-title" style="color:${champColor};">${escapeHtml(champText)}</div>
+          <div class="stats-card">
+            <div>🔴 ${escapeHtml(redName)}: ${state.roundWins.red} جولات | إجمالي الإجابات الصحيحة: ${state.totalCorrect.red}</div>
+            <div>🔵 ${escapeHtml(blueName)}: ${state.roundWins.blue} جولات | إجمالي الإجابات الصحيحة: ${state.totalCorrect.blue}</div>
+          </div>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button id="rematchBtn" class="btn-primary" type="button">🔄 مباراة جديدة بنفس الإعدادات</button>
+            <button id="backSetupBtn" class="btn-ghost" type="button">⚙️ تعديل الإعدادات</button>
+          </div>
+        </section>
+      `;
+
+      document.getElementById("rematchBtn").addEventListener("click", startMatch);
+      document.getElementById("backSetupBtn").addEventListener("click", () => {
+        state.screen = "setup";
+        render();
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    render();
+  </script>
+</body>
+</html>
